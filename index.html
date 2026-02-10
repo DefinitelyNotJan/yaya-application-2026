@@ -1195,17 +1195,50 @@
 </footer>
 
 <script>
-// Protection
+// Advanced Protection
 (function(){
+    // Disable right-click
     document.addEventListener('contextmenu', e => e.preventDefault());
+
+    // Disable keyboard shortcuts for dev tools
     document.addEventListener('keydown', e => {
-        if (e.key === 'F12' || (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(e.key.toUpperCase())) ||
+        if (e.key === 'F12' ||
+            (e.ctrlKey && e.shiftKey && ['I','J','C','K'].includes(e.key.toUpperCase())) ||
             (e.ctrlKey && e.key.toUpperCase() === 'U') ||
-            (e.metaKey && e.altKey && ['I','J','U'].includes(e.key.toUpperCase()))) {
+            (e.metaKey && e.altKey && ['I','J','C','K','U'].includes(e.key.toUpperCase())) ||
+            (e.metaKey && e.shiftKey && e.key.toUpperCase() === 'C')) {
             e.preventDefault();
+            return false;
         }
     });
+
+    // Disable text selection
+    document.addEventListener('selectstart', e => e.preventDefault());
+
+    // Disable drag
+    document.addEventListener('dragstart', e => e.preventDefault());
+
+    // Detect DevTools
+    const devtools = { open: false };
+    const threshold = 160;
+    setInterval(() => {
+        const widthThreshold = window.outerWidth - window.innerWidth > threshold;
+        const heightThreshold = window.outerHeight - window.innerHeight > threshold;
+        if (widthThreshold || heightThreshold) {
+            if (!devtools.open) {
+                devtools.open = true;
+                document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;background:#000;color:#fff;font-family:sans-serif;font-size:24px;">Access Denied</div>';
+            }
+        }
+    }, 500);
+
+    // Clear console
+    console.clear();
+    console.log('%cStop!', 'color:red;font-size:48px;font-weight:bold');
+    console.log('%cThis is a protected application.', 'font-size:16px');
 })();
+
+
 
 // Custom Cursor
 const cursor = document.getElementById('cursor');
